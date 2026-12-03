@@ -73,6 +73,37 @@
   letter-spacing: 1.2px;
 }
 
+/* Availability badge */
+.car-status-badge {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  padding: 6px 10px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  border: 1px solid transparent;
+}
+
+.car-status-badge.status-available {
+  background: #eef6ef;
+  color: #1f5c2e;
+  border-color: #c5dfc9;
+}
+
+.car-status-badge.status-reserved {
+  background: #fdf5e6;
+  color: #8a5300;
+  border-color: #ead3a8;
+}
+
+.car-status-badge.status-sold {
+  background: #faecec;
+  color: #8c2626;
+  border-color: #e6c3c3;
+}
+
 /* Card content */
 .car-card-content {
   display: flex;

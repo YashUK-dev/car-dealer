@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { motion } from "motion/react";
 
+import { getCarStatusMeta } from "../../utils/carFormatters";
 import "./CarCard.css";
 
 function CarCard({ car }) {
@@ -9,6 +10,7 @@ function CarCard({ car }) {
   const carAlt = [car.year, car.brand, car.model, car.variant]
     .filter(Boolean)
     .join(" ");
+  const statusMeta = getCarStatusMeta(car.status);
 
   return (
     <motion.article
@@ -34,6 +36,10 @@ function CarCard({ car }) {
           {car.isFeatured && (
             <span className="car-featured-badge">FEATURED</span>
           )}
+
+          <span className={`car-status-badge status-${statusMeta.modifier}`}>
+            {statusMeta.label}
+          </span>
         </div>
 
         <div className="car-card-content">

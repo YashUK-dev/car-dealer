@@ -1,10 +1,11 @@
 import { useEffect, useState } from "react";
-import { useParams } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
 
 import Navbar from "../components/layout/Navbar";
 import Footer from "../components/layout/Footer";
 
 import { getCarById } from "../services/carService";
+import { formatOwnership, getCarStatusMeta } from "../utils/carFormatters";
 
 import "./CarDetails.css";
 
@@ -13,6 +14,7 @@ function CarDetails() {
 
   const [car, setCar] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [notFound, setNotFound] = useState(false);
   const [error, setError] = useState("");
   const [selectedImage, setSelectedImage] = useState({ carId: id, index: 0 });
   const activeImageIndex = selectedImage.carId === id ? selectedImage.index : 0;
@@ -21,14 +23,27 @@ function CarDetails() {
     const fetchCar = async () => {
       try {
         setLoading(true);
+        setNotFound(false);
         setError("");
 
         const response = await getCarById(id);
 
+        if (!response?.data) {
+          setNotFound(true);
+          setCar(null);
+          return;
+        }
+
         setCar(response.data);
-      } catch (error) {
-        console.error("Error fetching car:", error);
-        setError("Unable to load car details. Please try again.");
+      } catch (err) {
+        const status = err?.response?.status;
+        if (status === 400 || status === 404) {
+          setNotFound(true);
+        } else {
+          console.error("Error fetching car:", err);
+          setError("Unable to load car details. Please try again.");
+        }
+        setCar(null);
       } finally {
         setLoading(false);
       }
@@ -41,19 +56,61 @@ function CarDetails() {
     return (
       <div className="car-details-page">
         <Navbar />
-        <p className="car-details-message">Loading car details...</p>
+        <main className="car-details-container">
+          <Link to="/cars" className="car-back-link">
+            ← Back to inventory
+          </Link>
+          <div className="car-details-state">
+            <p className="car-details-message">Loading vehicle details...</p>
+          </div>
+        </main>
         <Footer />
       </div>
     );
   }
 
-  if (error || !car) {
+  if (error) {
     return (
       <div className="car-details-page">
         <Navbar />
-        <p className="car-details-message car-details-error">
-          {error || "Car not found."}
-        </p>
+        <main className="car-details-container">
+          <Link to="/cars" className="car-back-link">
+            ← Back to inventory
+          </Link>
+          <section className="car-not-found" aria-live="polite">
+            <span className="car-details-eyebrow">CONNECTION ERROR</span>
+            <h1>Something went wrong.</h1>
+            <p>{error}</p>
+            <Link to="/cars" className="car-not-found-cta">
+              Back to inventory
+            </Link>
+          </section>
+        </main>
+        <Footer />
+      </div>
+    );
+  }
+
+  if (notFound || !car) {
+    return (
+      <div className="car-details-page">
+        <Navbar />
+        <main className="car-details-container">
+          <Link to="/cars" className="car-back-link">
+            ← Back to inventory
+          </Link>
+          <section className="car-not-found" aria-live="polite">
+            <span className="car-details-eyebrow">VEHICLE NOT FOUND</span>
+            <h1>We could not find this vehicle.</h1>
+            <p>
+              This listing may have been sold, removed, or the link you followed
+              may be invalid.
+            </p>
+            <Link to="/cars" className="car-not-found-cta">
+              Browse Available Inventory ↗
+            </Link>
+          </section>
+        </main>
         <Footer />
       </div>
     );
@@ -64,24 +121,52 @@ function CarDetails() {
   const carTitle = [car.year, car.brand, car.model, car.variant]
     .filter(Boolean)
     .join(" ");
+  const statusMeta = getCarStatusMeta(car.status);
+
+  const specs = [
+    { label: "Manufacturing Year", value: car.year ?? "—" },
+    {
+      label: "Kilometres Driven",
+      value:
+        typeof car.kmsDriven === "number"
+          ? `${car.kmsDriven.toLocaleString("en-IN")} km`
+          : "—",
+    },
+    { label: "Fuel Type", value: car.fuelType || "—" },
+    { label: "Transmission", value: car.transmission || "—" },
+    { label: "Ownership", value: formatOwnership(car.ownership) },
+    { label: "Location", value: car.location || "—" },
+  ];
 
   return (
     <div className="car-details-page">
       <Navbar />
 
       <main>
-        {/* Car details content will be added here */}
-
         <section className="car-details-container">
+          <Link to="/cars" className="car-back-link">
+            ← Back to inventory
+          </Link>
+
           <div className="car-details-heading">
             <div>
-              <span className="car-details-eyebrow">PRE-OWNED VEHICLE</span>
+              <div className="car-details-meta-row">
+                <span className="car-details-eyebrow">PRE-OWNED VEHICLE</span>
+                <span
+                  className={`car-details-status-badge status-${statusMeta.modifier}`}
+                >
+                  {statusMeta.label}
+                </span>
+                {car.isFeatured && (
+                  <span className="car-details-featured-badge">FEATURED</span>
+                )}
+              </div>
 
               <h1>
                 {car.brand} {car.model}
               </h1>
 
-              <p>{car.variant}</p>
+              <p>{car.variant || "Standard Variant"}</p>
             </div>
 
             <div className="car-details-price">
@@ -137,55 +222,34 @@ function CarDetails() {
             </div>
           )}
 
-          {/* Vehicle Specifications */}
-          <div className="car-specifications">
-            <div className="car-specifications-heading">
-              <span>VEHICLE INFORMATION</span>
-              <h2>Specifications</h2>
-            </div>
-
-            <div className="car-specifications-grid">
-              <div className="car-specification-item">
-                <span>Manufacturing Year</span>
-                <strong>{car.year}</strong>
+          {/* Specs & Vehicle Overview */}
+          <div className="car-details-body">
+            <div className="car-specifications">
+              <div className="car-specifications-heading">
+                <span>VEHICLE INFORMATION</span>
+                <h2>Specifications</h2>
               </div>
 
-              <div className="car-specification-item">
-                <span>Kilometres Driven</span>
-                <strong>{car.kmsDriven?.toLocaleString("en-IN")} km</strong>
-              </div>
-
-              <div className="car-specification-item">
-                <span>Fuel Type</span>
-                <strong>{car.fuelType}</strong>
-              </div>
-
-              <div className="car-specification-item">
-                <span>Transmission</span>
-                <strong>{car.transmission}</strong>
-              </div>
-
-              <div className="car-specification-item">
-                <span>Ownership</span>
-                <strong>{car.ownership}</strong>
-              </div>
-
-              <div className="car-specification-item">
-                <span>Location</span>
-                <strong>{car.location}</strong>
+              <div className="car-specifications-grid">
+                {specs.map((spec) => (
+                  <div key={spec.label} className="car-specification-item">
+                    <span>{spec.label}</span>
+                    <strong>{spec.value}</strong>
+                  </div>
+                ))}
               </div>
             </div>
-          </div>
 
-          {/* Vehicle Description */}
-          <div className="car-description-section">
-            <span>ABOUT THIS VEHICLE</span>
+            <div className="car-description-section">
+              <span>ABOUT THIS VEHICLE</span>
 
-            <h2>Vehicle Overview</h2>
+              <h2>Vehicle Overview</h2>
 
-            <p>
-              {car.description || "No description available for this vehicle."}
-            </p>
+              <p>
+                {car.description ||
+                  "No additional description has been provided for this vehicle."}
+              </p>
+            </div>
           </div>
 
           {/* Contact Dealer */}

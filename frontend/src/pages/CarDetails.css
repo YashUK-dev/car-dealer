@@ -3,7 +3,22 @@
   max-width: 1200px;
   width: 90%;
   margin: 0 auto;
-  padding: 70px 0;
+  padding: 45px 0 70px;
+}
+
+.car-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 28px;
+  color: var(--color-text-muted);
+  font-size: 13px;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.car-back-link:hover {
+  color: var(--color-text);
 }
 
 .car-details-heading {
@@ -14,13 +29,99 @@
   margin-bottom: 35px;
 }
 
+.car-details-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
 .car-details-eyebrow {
   display: inline-block;
-  margin-bottom: 15px;
   color: var(--color-text-muted);
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 2px;
+}
+
+.car-details-status-badge,
+.car-details-featured-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 10px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.9px;
+  text-transform: uppercase;
+  border: 1px solid transparent;
+}
+
+.car-details-status-badge.status-available {
+  background: #eef6ef;
+  color: #1f5c2e;
+  border-color: #c5dfc9;
+}
+
+.car-details-status-badge.status-reserved {
+  background: #fdf5e6;
+  color: #8a5300;
+  border-color: #ead3a8;
+}
+
+.car-details-status-badge.status-sold {
+  background: #faecec;
+  color: #8c2626;
+  border-color: #e6c3c3;
+}
+
+.car-details-featured-badge {
+  background: var(--color-primary);
+  color: #ffffff;
+}
+
+/* Loading & Not-found States */
+.car-details-state,
+.car-not-found {
+  padding: 64px 36px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  text-align: center;
+}
+
+.car-details-message {
+  color: var(--color-text-muted);
+  font-size: 15px;
+}
+
+.car-not-found h1 {
+  margin-top: 14px;
+  font-size: clamp(26px, 4vw, 36px);
+}
+
+.car-not-found p {
+  max-width: 480px;
+  margin: 14px auto 28px;
+  color: var(--color-text-muted);
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.car-not-found-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 0 24px;
+  background: var(--color-primary);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 500;
+  transition: background 0.2s ease;
+}
+
+.car-not-found-cta:hover {
+  background: var(--color-primary-hover);
 }
 
 .car-details-heading h1 {
@@ -107,14 +208,25 @@
 }
 
 
-/* Vehicle Specifications */
+/* Vehicle Specifications & Description Layout */
 
-.car-specifications {
-  margin-top: 65px;
+.car-details-body {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 32px;
+  align-items: start;
+  margin-top: 56px;
+}
+
+.car-specifications,
+.car-description-section {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  padding: 32px;
 }
 
 .car-specifications-heading {
-  margin-bottom: 25px;
+  margin-bottom: 24px;
 }
 
 .car-specifications-heading span {
@@ -126,12 +238,12 @@
 
 .car-specifications-heading h2 {
   margin-top: 10px;
-  font-size: 30px;
+  font-size: 28px;
 }
 
 .car-specifications-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   border-top: 1px solid var(--color-border);
   border-left: 1px solid var(--color-border);
 }
@@ -139,8 +251,8 @@
 .car-specification-item {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  padding: 25px;
+  gap: 8px;
+  padding: 20px;
   border-right: 1px solid var(--color-border);
   border-bottom: 1px solid var(--color-border);
 }
@@ -156,26 +268,7 @@
   font-weight: 600;
 }
 
-@media (max-width: 700px) {
-  .car-specifications-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (max-width: 400px) {
-  .car-specifications-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
-
 /* Vehicle Description */
-
-.car-description-section {
-  margin-top: 65px;
-  padding-top: 40px;
-  border-top: 1px solid var(--color-border);
-}
 
 .car-description-section > span {
   color: var(--color-text-muted);
@@ -185,17 +278,34 @@
 }
 
 .car-description-section h2 {
-  margin-top: 12px;
-  margin-bottom: 20px;
-  font-size: 30px;
+  margin-top: 10px;
+  margin-bottom: 18px;
+  font-size: 28px;
 }
 
 .car-description-section p {
-  max-width: 850px;
   color: var(--color-text-muted);
   font-size: 15px;
-  line-height: 1.9;
+  line-height: 1.85;
   white-space: pre-line;
+}
+
+@media (max-width: 900px) {
+  .car-details-body {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}
+
+@media (max-width: 600px) {
+  .car-specifications,
+  .car-description-section {
+    padding: 22px;
+  }
+
+  .car-specifications-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 
