@@ -123,6 +123,16 @@ function CarDetails() {
     .join(" ");
   const statusMeta = getCarStatusMeta(car.status);
 
+  const dealerPhone = (import.meta.env.VITE_DEALER_PHONE || "").trim();
+  const whatsappPhone = dealerPhone.replace(/\D/g, "");
+  const callPhone = dealerPhone.replace(/[^\d+]/g, "");
+  const carName = [car.brand, car.model, car.variant].filter(Boolean).join(" ");
+  const formattedPrice =
+    typeof car.price === "number"
+      ? `₹${car.price.toLocaleString("en-IN")}`
+      : "Price on request";
+  const whatsappMessage = `Hi, I am interested in the ${car.year} ${carName} (${formattedPrice}). Please share more details.`;
+
   const specs = [
     { label: "Manufacturing Year", value: car.year ?? "—" },
     {
@@ -266,20 +276,42 @@ function CarDetails() {
             </div>
 
             <div className="car-contact-actions">
-              <a
-                href={`https://wa.me/91XXXXXXXXXX?text=${encodeURIComponent(
-                  `Hi, I am interested in the ${car.brand} ${car.model} ${car.variant}. Please share more details.`,
-                )}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="car-whatsapp-button"
-              >
-                Enquire on WhatsApp ↗
-              </a>
+              {whatsappPhone ? (
+                <a
+                  href={`https://wa.me/${whatsappPhone}?text=${encodeURIComponent(
+                    whatsappMessage,
+                  )}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="car-whatsapp-button"
+                >
+                  Enquire on WhatsApp ↗
+                </a>
+              ) : (
+                <button
+                  type="button"
+                  className="car-whatsapp-button"
+                  disabled
+                  title="Dealer phone is not configured (VITE_DEALER_PHONE)"
+                >
+                  Enquire on WhatsApp ↗
+                </button>
+              )}
 
-              <a href="tel:+91XXXXXXXXXX" className="car-call-button">
-                Call Dealer
-              </a>
+              {callPhone ? (
+                <a href={`tel:${callPhone}`} className="car-call-button">
+                  Call Dealer
+                </a>
+              ) : (
+                <button
+                  type="button"
+                  className="car-call-button"
+                  disabled
+                  title="Dealer phone is not configured (VITE_DEALER_PHONE)"
+                >
+                  Call Dealer
+                </button>
+              )}
             </div>
           </div>
         </section>
