@@ -15,3 +15,10 @@ export const getCarById = async (id) => {
 
   return response.data;
 };
+
+// Fetch inventory counts by status (admin only)
+export const getCarStats = async () => {
+  const response = await api.get("/cars/stats");
+
+  return response.data;
+};

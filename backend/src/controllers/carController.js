@@ -237,3 +237,34 @@ export const deleteCarImage = asyncHandler(async (req, res) => {
     data: car,
   });
 });
+
+// Get inventory summary counts by availability status
+export const getCarStats = asyncHandler(async (req, res) => {
+  const grouped = await Car.aggregate([
+    {
+      $group: {
+        _id: "$status",
+        count: { $sum: 1 },
+      },
+    },
+  ]);
+
+  const counts = {
+    total: 0,
+    available: 0,
+    reserved: 0,
+    sold: 0,
+  };
+
+  for (const entry of grouped) {
+    counts.total += entry.count;
+    if (entry._id === "AVAILABLE") counts.available = entry.count;
+    if (entry._id === "RESERVED") counts.reserved = entry.count;
+    if (entry._id === "SOLD") counts.sold = entry.count;
+  }
+
+  res.status(200).json({
+    success: true,
+    data: counts,
+  });
+});

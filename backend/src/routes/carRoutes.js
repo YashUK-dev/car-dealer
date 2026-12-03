@@ -9,6 +9,7 @@ import { protectAdmin } from "../middleware/authMiddleware.js";
 import {
   createCar,
   getCars,
+  getCarStats,
   getCarById,
   updateCar,
   deleteCar,
@@ -17,6 +18,9 @@ import {
 } from "../controllers/carController.js";
 
 const router = express.Router();
+
+// Protected admin stats route (must precede /:id)
+router.get("/stats", protectAdmin, getCarStats);
 
 // Public routes
 router.get("/", validateCarQuery, getCars);
