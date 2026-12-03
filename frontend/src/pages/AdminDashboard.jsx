@@ -1,11 +1,14 @@
-import React from "react";
+import { useAuth } from "../hooks/useAuth";
 
-const AdminDashboard = () => {
+function AdminDashboard() {
+  const { admin } = useAuth();
+
   return (
-    <div>
+    <section>
       <h1>Admin Dashboard</h1>
-    </div>
+      <p>Signed in as {admin?.email}</p>
+    </section>
   );
-};
+}
 
 export default AdminDashboard;
