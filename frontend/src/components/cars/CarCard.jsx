@@ -4,7 +4,11 @@ import { motion } from "motion/react";
 import "./CarCard.css";
 
 function CarCard({ car }) {
-  const carImage = car.images?.[0]?.url;
+  const validImages = (car.images || []).filter((img) => img?.url);
+  const carImage = validImages[0];
+  const carAlt = [car.year, car.brand, car.model, car.variant]
+    .filter(Boolean)
+    .join(" ");
 
   return (
     <motion.article
@@ -16,8 +20,8 @@ function CarCard({ car }) {
         <div className="car-card-image">
           {carImage ? (
             <img
-              src={carImage}
-              alt={`${car.brand} ${car.model}`}
+              src={carImage.url}
+              alt={carAlt}
               loading="lazy"
             />
           ) : (

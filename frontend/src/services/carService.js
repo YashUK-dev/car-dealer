@@ -8,3 +8,10 @@ export const getCars = async (params = {}) => {
 
   return response.data;
 };
+
+// Fetch a single car using its ID
+export const getCarById = async (id) => {
+  const response = await api.get(`/cars/${id}`);
+
+  return response.data;
+};
