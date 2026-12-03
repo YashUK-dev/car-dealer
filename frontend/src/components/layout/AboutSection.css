@@ -1,0 +1,148 @@
+
+.about-section {
+  padding: 120px 8%;
+  background: var(--color-bg);
+  overflow: hidden;
+}
+
+.about-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 0.9fr;
+  align-items: center;
+  gap: 90px;
+}
+
+.about-content {
+  max-width: 620px;
+}
+
+.about-eyebrow {
+  color: var(--color-text-muted);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+}
+
+.about-title {
+  margin-top: 22px;
+  color: var(--color-text);
+  font-size: clamp(36px, 4.5vw, 55px);
+  line-height: 1.2;
+}
+
+.about-title span {
+  display: block;
+  color: var(--color-text-muted);
+}
+
+.about-description {
+  margin-top: 22px;
+  color: var(--color-text-muted);
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.about-highlights {
+  margin-top: 38px;
+  border-top: 1px solid var(--color-border);
+}
+
+.about-highlight {
+  display: flex;
+  align-items: flex-start;
+  gap: 22px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.highlight-number {
+  color: var(--color-text-muted);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.about-highlight h3 {
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.about-highlight p {
+  margin-top: 6px;
+  color: var(--color-text-muted);
+  font-size: 12px;
+}
+
+.about-visual {
+  position: relative;
+  min-width: 0;
+}
+
+.about-image-placeholder {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  display: grid;
+  place-items: center;
+  background: var(--color-surface-light);
+  border: 1px solid var(--color-border);
+  color: var(--color-text-muted);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 3px;
+}
+
+.about-image-caption {
+  position: absolute;
+  right: -20px;
+  bottom: 35px;
+  padding: 18px 24px;
+  background: var(--color-primary);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+}
+
+@media (max-width: 900px) {
+  .about-section {
+    padding: 90px 7%;
+  }
+
+  .about-container {
+    grid-template-columns: 1fr;
+    gap: 55px;
+  }
+
+  .about-content {
+    max-width: 700px;
+  }
+
+  .about-visual {
+    max-width: 600px;
+  }
+}
+
+@media (max-width: 600px) {
+  .about-section {
+    padding: 70px 6%;
+  }
+
+  .about-title {
+    font-size: 38px;
+  }
+
+  .about-description {
+    font-size: 13px;
+  }
+
+  .about-image-caption {
+    right: -8px;
+    bottom: 20px;
+    padding: 14px 16px;
+    font-size: 9px;
+  }
+}
