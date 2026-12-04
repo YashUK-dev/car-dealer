@@ -10,6 +10,7 @@ import CarDetails from "./pages/CarDetails";
 import AdminLogin from "./pages/AdminLogin";
 import AdminDashboard from "./pages/AdminDashboard";
 import AdminCars from "./pages/AdminCars";
+import AdminCarFormPage from "./pages/AdminCarFormPage";
 
 function App() {
   return (
@@ -27,6 +28,8 @@ function App() {
             <Route element={<AdminLayout />}>
               <Route index element={<AdminDashboard />} />
               <Route path="cars" element={<AdminCars />} />
+              <Route path="cars/new" element={<AdminCarFormPage />} />
+              <Route path="cars/:id/edit" element={<AdminCarFormPage />} />
               <Route
                 path="dashboard"
                 element={<Navigate to="/admin" replace />}

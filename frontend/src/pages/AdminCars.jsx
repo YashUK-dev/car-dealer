@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 
 import { getCars } from "../services/carService";
 import { getCarStatusMeta } from "../utils/carFormatters";
@@ -89,26 +90,32 @@ function AdminCars() {
           </p>
         </div>
 
-        <div className="admin-cars-search">
-          <label htmlFor="admin-cars-search-input" className="sr-only">
-            Search inventory by brand or model
-          </label>
-          <input
-            id="admin-cars-search-input"
-            type="search"
-            value={searchInput}
-            onChange={handleSearchChange}
-            placeholder="Search brand or model..."
-          />
-          {searchInput && (
-            <button
-              type="button"
-              className="admin-search-clear"
-              onClick={handleClearSearch}
-            >
-              Clear
-            </button>
-          )}
+        <div className="admin-cars-controls">
+          <div className="admin-cars-search">
+            <label htmlFor="admin-cars-search-input" className="sr-only">
+              Search inventory by brand or model
+            </label>
+            <input
+              id="admin-cars-search-input"
+              type="search"
+              value={searchInput}
+              onChange={handleSearchChange}
+              placeholder="Search brand or model..."
+            />
+            {searchInput && (
+              <button
+                type="button"
+                className="admin-search-clear"
+                onClick={handleClearSearch}
+              >
+                Clear
+              </button>
+            )}
+          </div>
+
+          <Link to="/admin/cars/new" className="admin-add-car-link">
+            + Add Vehicle
+          </Link>
         </div>
       </div>
 
@@ -139,6 +146,7 @@ function AdminCars() {
                   <th>Price</th>
                   <th>Status</th>
                   <th>Featured</th>
+                  <th>Actions</th>
                 </tr>
               </thead>
               <tbody>
@@ -193,6 +201,15 @@ function AdminCars() {
                         ) : (
                           <span className="admin-standard-pill">—</span>
                         )}
+                      </td>
+
+                      <td>
+                        <Link
+                          to={`/admin/cars/${car._id}/edit`}
+                          className="admin-row-edit-link"
+                        >
+                          Edit
+                        </Link>
                       </td>
                     </tr>
                   );

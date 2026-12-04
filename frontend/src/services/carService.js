@@ -22,3 +22,17 @@ export const getCarStats = async () => {
 
   return response.data;
 };
+
+// Create a new car (admin only)
+export const createCar = async (payload) => {
+  const response = await api.post("/cars", payload);
+
+  return response.data;
+};
+
+// Update an existing car (admin only)
+export const updateCar = async (id, payload) => {
+  const response = await api.patch(`/cars/${id}`, payload);
+
+  return response.data;
+};

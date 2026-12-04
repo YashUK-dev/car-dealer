@@ -1,0 +1,150 @@
+.admin-car-form {
+  padding: 30px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+}
+
+.admin-form-alert {
+  margin-bottom: 24px;
+  padding: 14px 16px;
+  background: #faecec;
+  border: 1px solid #e6c3c3;
+  color: #8c2626;
+  font-size: 13px;
+}
+
+.admin-form-alert-title {
+  font-weight: 600;
+}
+
+.admin-form-alert ul {
+  margin-top: 6px;
+  padding-left: 18px;
+}
+
+.admin-car-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 22px;
+}
+
+.admin-car-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.admin-car-field-full {
+  grid-column: 1 / -1;
+}
+
+.admin-car-field label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.admin-car-field input[type="text"],
+.admin-car-field input[type="number"],
+.admin-car-field select,
+.admin-car-field textarea {
+  padding: 11px 13px;
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  color: var(--color-text);
+  font-size: 14px;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.admin-car-field input:focus,
+.admin-car-field select:focus,
+.admin-car-field textarea:focus {
+  outline: none;
+  background: var(--color-surface);
+  border-color: var(--color-primary);
+}
+
+.admin-car-field textarea {
+  resize: vertical;
+  line-height: 1.6;
+}
+
+.admin-car-checkbox-field {
+  justify-content: flex-end;
+  padding-bottom: 8px;
+}
+
+.admin-checkbox-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.admin-checkbox-label input {
+  width: 17px;
+  height: 17px;
+  accent-color: var(--color-primary);
+}
+
+.admin-field-error {
+  color: #8c2626;
+  font-size: 12px;
+}
+
+.admin-car-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 28px;
+  padding-top: 22px;
+  border-top: 1px solid var(--color-border);
+}
+
+.admin-form-cancel,
+.admin-form-submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 22px;
+  font-size: 13px;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.admin-form-cancel {
+  background: transparent;
+  border: 1px solid var(--color-border);
+  color: var(--color-text);
+}
+
+.admin-form-cancel:hover {
+  border-color: var(--color-text);
+}
+
+.admin-form-submit {
+  background: var(--color-primary);
+  border: 1px solid var(--color-primary);
+  color: #ffffff;
+}
+
+.admin-form-submit:hover:not(:disabled) {
+  background: var(--color-primary-hover);
+}
+
+.admin-form-submit:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+@media (max-width: 700px) {
+  .admin-car-form {
+    padding: 20px;
+  }
+
+  .admin-car-form-grid {
+    grid-template-columns: 1fr;
+  }
+}

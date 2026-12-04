@@ -1,0 +1,46 @@
+.admin-form-page-top {
+  margin-bottom: 24px;
+}
+
+.admin-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 18px;
+  color: var(--color-text-muted);
+  font-size: 13px;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.admin-back-link:hover {
+  color: var(--color-text);
+}
+
+.admin-form-page-top h1 {
+  margin-top: 8px;
+  font-size: clamp(26px, 3vw, 34px);
+}
+
+.admin-form-page-top p {
+  margin-top: 6px;
+  color: var(--color-text-muted);
+  font-size: 14px;
+}
+
+.admin-form-success {
+  margin-bottom: 20px;
+  padding: 13px 16px;
+  background: #eef6ef;
+  border: 1px solid #c5dfc9;
+  color: #1f5c2e;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.admin-error-back-link {
+  display: inline-block;
+  margin-top: 12px;
+  font-weight: 600;
+  text-decoration: underline;
+}
