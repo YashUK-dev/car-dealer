@@ -94,29 +94,6 @@ function Cars() {
           </motion.div>
 
           {/* Pagination */}
-          {totalPages > 1 && (
-            <div className="cars-pagination">
-              <button
-                type="button"
-                disabled={currentPage === 1}
-                onClick={() => setCurrentPage((prev) => prev - 1)}
-              >
-                Previous
-              </button>
-
-              <span>
-                Page {currentPage} of {totalPages}
-              </span>
-
-              <button
-                type="button"
-                disabled={currentPage === totalPages}
-                onClick={() => setCurrentPage((prev) => prev + 1)}
-              >
-                Next
-              </button>
-            </div>
-          )}
         </section>
 
         {/* Inventory Section */}
@@ -263,6 +240,29 @@ function Cars() {
               </motion.div>
             )}
           </div>
+          {totalPages > 1 && (
+            <div className="cars-pagination">
+              <button
+                type="button"
+                disabled={currentPage === 1}
+                onClick={() => setCurrentPage((prev) => prev - 1)}
+              >
+                Previous
+              </button>
+
+              <span>
+                Page {currentPage} of {totalPages}
+              </span>
+
+              <button
+                type="button"
+                disabled={currentPage === totalPages}
+                onClick={() => setCurrentPage((prev) => prev + 1)}
+              >
+                Next
+              </button>
+            </div>
+          )}
         </section>
       </main>
 
