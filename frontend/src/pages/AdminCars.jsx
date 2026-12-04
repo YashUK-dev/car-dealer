@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 
-import { getCars } from "../services/carService";
+import { deleteCar, getCars, updateCar } from "../services/carService";
 import { getCarStatusMeta } from "../utils/carFormatters";
+import { CAR_STATUSES } from "../utils/carValidation";
 import "./AdminCars.css";
 
 const PAGE_LIMIT = 6;
@@ -16,6 +17,11 @@ function AdminCars() {
   const [totalCars, setTotalCars] = useState(0);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [actionError, setActionError] = useState("");
+  const [updatingIds, setUpdatingIds] = useState({});
+  const [deleteTarget, setDeleteTarget] = useState(null);
+  const [deleting, setDeleting] = useState(false);
+  const [deleteError, setDeleteError] = useState("");
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -79,6 +85,80 @@ function AdminCars() {
     setLoading(true);
   };
 
+  const setRowBusy = (carId, busy) => {
+    setUpdatingIds((prev) => {
+      if (busy) return { ...prev, [carId]: true };
+      const next = { ...prev };
+      delete next[carId];
+      return next;
+    });
+  };
+
+  const handleInlineUpdate = async (carId, payload, fallbackMessage) => {
+    setActionError("");
+    setRowBusy(carId, true);
+
+    try {
+      const response = await updateCar(carId, payload);
+      const updatedCar = response?.data;
+
+      setCars((prev) =>
+        prev.map((item) =>
+          item._id === carId ? updatedCar || { ...item, ...payload } : item,
+        ),
+      );
+    } catch (err) {
+      setActionError(err?.response?.data?.message || fallbackMessage);
+    } finally {
+      setRowBusy(carId, false);
+    }
+  };
+
+  const openDeleteModal = (car) => {
+    setDeleteError("");
+    setDeleteTarget(car);
+  };
+
+  const closeDeleteModal = () => {
+    if (deleting) return;
+    setDeleteTarget(null);
+    setDeleteError("");
+  };
+
+  const handleConfirmDelete = async () => {
+    if (!deleteTarget) return;
+
+    try {
+      setDeleting(true);
+      setDeleteError("");
+      setActionError("");
+
+      await deleteCar(deleteTarget._id);
+
+      const remainingOnPage = cars.filter(
+        (item) => item._id !== deleteTarget._id,
+      );
+      const nextTotal = Math.max(0, totalCars - 1);
+
+      setCars(remainingOnPage);
+      setTotalCars(nextTotal);
+      setTotalPages(Math.max(1, Math.ceil(nextTotal / PAGE_LIMIT)));
+      setDeleteTarget(null);
+
+      if (remainingOnPage.length === 0 && currentPage > 1) {
+        setCurrentPage((prev) => prev - 1);
+        setLoading(true);
+      }
+    } catch (err) {
+      setDeleteError(
+        err?.response?.data?.message ||
+          "Unable to delete vehicle. Please try again.",
+      );
+    } finally {
+      setDeleting(false);
+    }
+  };
+
   return (
     <section className="admin-cars">
       <div className="admin-cars-header">
@@ -86,7 +166,7 @@ function AdminCars() {
           <span className="admin-section-eyebrow">CATALOG</span>
           <h1>Vehicle Inventory</h1>
           <p>
-            Read-only listing of dealership vehicles ({totalCars} total).
+            Manage dealership vehicles ({totalCars} total).
           </p>
         </div>
 
@@ -118,6 +198,20 @@ function AdminCars() {
           </Link>
         </div>
       </div>
+
+      {actionError && (
+        <div className="admin-action-error" role="alert">
+          <span>{actionError}</span>
+          <button
+            type="button"
+            className="admin-error-dismiss"
+            onClick={() => setActionError("")}
+            aria-label="Dismiss error"
+          >
+            ✕
+          </button>
+        </div>
+      )}
 
       {error ? (
         <div className="admin-panel-error" role="alert">
@@ -154,6 +248,7 @@ function AdminCars() {
                   const thumb = (car.images || []).find((img) => img?.url);
                   const statusMeta = getCarStatusMeta(car.status);
                   const vehicleName = `${car.year} ${car.brand} ${car.model}`;
+                  const isBusy = Boolean(updatingIds[car._id]);
 
                   return (
                     <tr key={car._id}>
@@ -188,28 +283,65 @@ function AdminCars() {
                       </td>
 
                       <td>
-                        <span
-                          className={`admin-status-badge status-${statusMeta.modifier}`}
+                        <select
+                          aria-label={`Availability status for ${vehicleName}`}
+                          className={`admin-status-select status-${statusMeta.modifier}`}
+                          value={car.status || "AVAILABLE"}
+                          disabled={isBusy}
+                          onChange={(e) =>
+                            handleInlineUpdate(
+                              car._id,
+                              { status: e.target.value },
+                              `Failed to update status for ${vehicleName}.`,
+                            )
+                          }
                         >
-                          {statusMeta.label}
-                        </span>
+                          {CAR_STATUSES.map((opt) => (
+                            <option key={opt.value} value={opt.value}>
+                              {opt.label}
+                            </option>
+                          ))}
+                        </select>
                       </td>
 
                       <td>
-                        {car.isFeatured ? (
-                          <span className="admin-featured-pill">Featured</span>
-                        ) : (
-                          <span className="admin-standard-pill">—</span>
-                        )}
+                        <button
+                          type="button"
+                          aria-pressed={Boolean(car.isFeatured)}
+                          disabled={isBusy}
+                          className={`admin-featured-toggle ${
+                            car.isFeatured ? "active" : ""
+                          }`}
+                          onClick={() =>
+                            handleInlineUpdate(
+                              car._id,
+                              { isFeatured: !car.isFeatured },
+                              `Failed to update featured status for ${vehicleName}.`,
+                            )
+                          }
+                        >
+                          {car.isFeatured ? "Featured" : "Standard"}
+                        </button>
                       </td>
 
                       <td>
-                        <Link
-                          to={`/admin/cars/${car._id}/edit`}
-                          className="admin-row-edit-link"
-                        >
-                          Edit
-                        </Link>
+                        <div className="admin-row-actions">
+                          <Link
+                            to={`/admin/cars/${car._id}/edit`}
+                            className="admin-row-edit-link"
+                          >
+                            Edit
+                          </Link>
+
+                          <button
+                            type="button"
+                            className="admin-row-delete-btn"
+                            disabled={isBusy}
+                            onClick={() => openDeleteModal(car)}
+                          >
+                            Delete
+                          </button>
+                        </div>
                       </td>
                     </tr>
                   );
@@ -242,6 +374,58 @@ function AdminCars() {
             </div>
           )}
         </>
+      )}
+
+      {deleteTarget && (
+        <div
+          className="admin-modal-backdrop"
+          role="presentation"
+          onClick={closeDeleteModal}
+        >
+          <div
+            className="admin-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="delete-modal-title"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <span className="admin-section-eyebrow">CONFIRM DELETION</span>
+            <h2 id="delete-modal-title">
+              Delete {deleteTarget.year} {deleteTarget.brand}{" "}
+              {deleteTarget.model}?
+            </h2>
+            <p>
+              This permanently removes the vehicle listing from the dealership
+              inventory. This action cannot be undone.
+            </p>
+
+            {deleteError && (
+              <div className="admin-modal-error" role="alert">
+                {deleteError}
+              </div>
+            )}
+
+            <div className="admin-modal-actions">
+              <button
+                type="button"
+                className="admin-modal-cancel"
+                onClick={closeDeleteModal}
+                disabled={deleting}
+              >
+                Cancel
+              </button>
+
+              <button
+                type="button"
+                className="admin-modal-confirm"
+                onClick={handleConfirmDelete}
+                disabled={deleting}
+              >
+                {deleting ? "Deleting..." : "Delete Vehicle"}
+              </button>
+            </div>
+          </div>
+        </div>
       )}
     </section>
   );

@@ -36,3 +36,10 @@ export const updateCar = async (id, payload) => {
 
   return response.data;
 };
+
+// Delete a car by ID (admin only)
+export const deleteCar = async (id) => {
+  const response = await api.delete(`/cars/${id}`);
+
+  return response.data;
+};

@@ -229,6 +229,119 @@
   font-size: 13px;
 }
 
+.admin-row-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.admin-row-delete-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 12px;
+  background: transparent;
+  border: 1px solid #e6c3c3;
+  color: #8c2626;
+  font-size: 12px;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.admin-row-delete-btn:hover:not(:disabled) {
+  background: #8c2626;
+  border-color: #8c2626;
+  color: #ffffff;
+}
+
+.admin-row-delete-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.admin-action-error {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+  padding: 12px 16px;
+  background: #faecec;
+  border: 1px solid #e6c3c3;
+  color: #8c2626;
+  font-size: 13px;
+}
+
+.admin-error-dismiss {
+  background: transparent;
+  border: none;
+  color: inherit;
+  font-size: 14px;
+  padding: 2px 6px;
+}
+
+.admin-status-select {
+  min-height: 32px;
+  padding: 4px 10px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  border: 1px solid transparent;
+  cursor: pointer;
+}
+
+.admin-status-select.status-available {
+  background: #eef6ef;
+  color: #1f5c2e;
+  border-color: #c5dfc9;
+}
+
+.admin-status-select.status-reserved {
+  background: #fdf5e6;
+  color: #8a5300;
+  border-color: #ead3a8;
+}
+
+.admin-status-select.status-sold {
+  background: #faecec;
+  color: #8c2626;
+  border-color: #e6c3c3;
+}
+
+.admin-status-select:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.admin-featured-toggle {
+  min-height: 30px;
+  padding: 4px 12px;
+  background: transparent;
+  border: 1px solid var(--color-border);
+  color: var(--color-text-muted);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  transition: all 0.2s ease;
+}
+
+.admin-featured-toggle:hover:not(:disabled) {
+  border-color: var(--color-primary);
+  color: var(--color-text);
+}
+
+.admin-featured-toggle.active {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: #ffffff;
+}
+
+.admin-featured-toggle:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
 /* Pagination */
 .admin-pagination {
   display: flex;
@@ -261,6 +374,89 @@
 
 .admin-pagination button:disabled {
   opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Confirmation Modal */
+.admin-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(23, 23, 23, 0.45);
+}
+
+.admin-modal {
+  width: 100%;
+  max-width: 440px;
+  padding: 32px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-card);
+}
+
+.admin-modal h2 {
+  margin-top: 10px;
+  font-size: 24px;
+}
+
+.admin-modal p {
+  margin-top: 12px;
+  color: var(--color-text-muted);
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.admin-modal-error {
+  margin-top: 16px;
+  padding: 10px 12px;
+  background: #faecec;
+  border: 1px solid #e6c3c3;
+  color: #8c2626;
+  font-size: 13px;
+}
+
+.admin-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.admin-modal-cancel,
+.admin-modal-confirm {
+  min-height: 40px;
+  padding: 0 18px;
+  font-size: 13px;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.admin-modal-cancel {
+  background: transparent;
+  border: 1px solid var(--color-border);
+  color: var(--color-text);
+}
+
+.admin-modal-cancel:hover:not(:disabled) {
+  border-color: var(--color-text);
+}
+
+.admin-modal-confirm {
+  background: #8c2626;
+  border: 1px solid #8c2626;
+  color: #ffffff;
+}
+
+.admin-modal-confirm:hover:not(:disabled) {
+  background: #701d1d;
+}
+
+.admin-modal-cancel:disabled,
+.admin-modal-confirm:disabled {
+  opacity: 0.6;
   cursor: not-allowed;
 }
 
