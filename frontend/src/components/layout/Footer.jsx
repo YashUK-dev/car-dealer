@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 
+import { DEALERSHIP_NAME } from "../../utils/carFormatters";
 import "./Footer.css";
 
 const CURRENT_YEAR = new Date().getFullYear();
@@ -19,7 +20,7 @@ function Footer() {
               <span className="footer-brand-icon" aria-hidden="true">
                 A
               </span>
-              YOUR DEALERSHIP
+              {DEALERSHIP_NAME.toUpperCase()}
             </Link>
 
             <p>
@@ -44,7 +45,7 @@ function Footer() {
         </div>
 
         <div className="footer-bottom">
-          <p>© {CURRENT_YEAR} Your Dealership. All rights reserved.</p>
+          <p>© {CURRENT_YEAR} {DEALERSHIP_NAME}. All rights reserved.</p>
 
           <a href="#top" onClick={handleBackToTop}>
             Back to top ↑

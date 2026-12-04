@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, NavLink } from "react-router-dom";
 
+import { DEALERSHIP_NAME } from "../../utils/carFormatters";
 import "./Navbar.css";
 
 function Navbar() {
@@ -35,7 +36,7 @@ function Navbar() {
           <span className="brand-icon" aria-hidden="true">
             A
           </span>
-          <span className="brand-name">YOUR DEALERSHIP</span>
+          <span className="brand-name">{DEALERSHIP_NAME.toUpperCase()}</span>
         </Link>
 
         {/* Desktop navigation links */}

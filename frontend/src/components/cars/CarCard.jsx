@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { motion } from "motion/react";
 
-import { getCarStatusMeta } from "../../utils/carFormatters";
+import { getCarStatusMeta, optimizeImageUrl } from "../../utils/carFormatters";
 import "./CarCard.css";
 
 function CarCard({ car }) {
@@ -22,7 +22,7 @@ function CarCard({ car }) {
         <div className="car-card-image">
           {carImage ? (
             <img
-              src={carImage.url}
+              src={optimizeImageUrl(carImage.url, { width: 800 })}
               alt={carAlt}
               loading="lazy"
             />

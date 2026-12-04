@@ -13,7 +13,7 @@
 
   /* Typography */
   --color-text: #171717;
-  --color-text-muted: #777771;
+  --color-text-muted: #5c5c56;
 
   /* Borders and shadows */
   --color-border: #deddd7;
@@ -96,4 +96,9 @@ h3 {
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
   border: 0;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
 }

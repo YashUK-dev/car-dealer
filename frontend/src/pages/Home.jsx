@@ -3,6 +3,7 @@ import { Link, useLocation } from "react-router-dom";
 import { motion } from "motion/react";
 
 import Navbar from "../components/layout/Navbar";
+import PageMeta from "../components/common/PageMeta";
 import BlurText from "../components/common/BlurText";
 import FeaturedCars from "../components/cars/FeaturedCars";
 import AboutSection from "../components/layout/AboutSection";
@@ -25,6 +26,10 @@ function Home() {
 
   return (
     <div className="home-page">
+      <PageMeta
+        title="Apex Motors | Curated Pre-Owned Vehicles"
+        description="Discover carefully selected pre-owned cars with transparent pricing, quality inspection, and personal assistance at Apex Motors."
+      />
       <Navbar />
 
       <main id="main-content">

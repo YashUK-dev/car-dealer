@@ -7,6 +7,7 @@ import CarCard from "../components/cars/CarCard";
 import PriceRangeSlider from "../components/cars/PriceRangeSlider";
 import { CarCardSkeletonGrid } from "../components/common/Skeleton";
 import PublicFeedbackState from "../components/common/PublicFeedbackState";
+import PageMeta from "../components/common/PageMeta";
 
 import { getCars } from "../services/carService";
 
@@ -111,6 +112,10 @@ function Cars() {
 
   return (
     <div className="cars-page">
+      <PageMeta
+        title="Browse Inventory"
+        description="Search and filter quality pre-owned cars by price, fuel type, transmission, and mileage at Apex Motors."
+      />
       <Navbar />
 
       <main id="main-content">

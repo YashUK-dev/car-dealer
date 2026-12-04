@@ -1,8 +1,25 @@
+import { useState } from "react";
 import { motion } from "motion/react";
 
 import "./Contactsection.css";
 
 function ContactSection() {
+  const [name, setName] = useState("");
+  const [phone, setPhone] = useState("");
+  const [message, setMessage] = useState("");
+  const [submitted, setSubmitted] = useState(false);
+
+  const dealerPhone = (import.meta.env.VITE_DEALER_PHONE || "").trim();
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    if (!name.trim() || !phone.trim()) return;
+    setSubmitted(true);
+    setName("");
+    setPhone("");
+    setMessage("");
+  };
+
   return (
     <section className="contact-section" id="contact">
       <div className="contact-container">
@@ -37,40 +54,64 @@ function ContactSection() {
 
             <div className="contact-info-item">
               <span>PHONE</span>
-              <p>Dealer phone number</p>
+              <p>{dealerPhone || "Available on vehicle enquiry"}</p>
             </div>
 
             <div className="contact-info-item">
               <span>LOCATION</span>
-              <p>Dealership location</p>
+              <p>Apex Motors Showroom, Belagavi</p>
             </div>
           </div>
 
-          <form className="contact-form">
-            <label htmlFor="contact-name">Your Name</label>
+          <form className="contact-form" onSubmit={handleSubmit}>
+            <label htmlFor="contact-name">Your Name *</label>
             <input
               id="contact-name"
               type="text"
+              value={name}
+              onChange={(e) => {
+                setName(e.target.value);
+                if (submitted) setSubmitted(false);
+              }}
               placeholder="Enter your name"
+              required
             />
 
-            <label htmlFor="contact-phone">Phone Number</label>
+            <label htmlFor="contact-phone">Phone Number *</label>
             <input
               id="contact-phone"
               type="tel"
+              value={phone}
+              onChange={(e) => {
+                setPhone(e.target.value);
+                if (submitted) setSubmitted(false);
+              }}
               placeholder="Enter your phone number"
+              required
             />
 
             <label htmlFor="contact-message">Message</label>
             <textarea
               id="contact-message"
               rows="4"
+              value={message}
+              onChange={(e) => {
+                setMessage(e.target.value);
+                if (submitted) setSubmitted(false);
+              }}
               placeholder="Tell us how we can help"
             />
 
             <button type="submit">
-              Send Message <span>↗</span>
+              Send Message <span aria-hidden="true">↗</span>
             </button>
+
+            {submitted && (
+              <p className="contact-form-status" role="status">
+                Thank you for reaching out. For immediate enquiries, please use
+                WhatsApp or Call on any vehicle listing.
+              </p>
+            )}
           </form>
         </motion.div>
       </div>

@@ -5,9 +5,14 @@ import Navbar from "../components/layout/Navbar";
 import Footer from "../components/layout/Footer";
 import { CarDetailsSkeleton } from "../components/common/Skeleton";
 import PublicFeedbackState from "../components/common/PublicFeedbackState";
+import PageMeta from "../components/common/PageMeta";
 
 import { getCarById } from "../services/carService";
-import { formatOwnership, getCarStatusMeta } from "../utils/carFormatters";
+import {
+  formatOwnership,
+  getCarStatusMeta,
+  optimizeImageUrl,
+} from "../utils/carFormatters";
 
 import "./CarDetails.css";
 
@@ -75,6 +80,10 @@ function CarDetails() {
   if (loading) {
     return (
       <div className="car-details-page">
+        <PageMeta
+          title="Vehicle Details"
+          description="View vehicle specifications, photos, and pricing at Apex Motors."
+        />
         <Navbar />
         <main id="main-content" className="car-details-container">
           <CarDetailsSkeleton />
@@ -87,6 +96,10 @@ function CarDetails() {
   if (error) {
     return (
       <div className="car-details-page">
+        <PageMeta
+          title="Vehicle Details"
+          description="Unable to load vehicle details right now at Apex Motors."
+        />
         <Navbar />
         <main id="main-content" className="car-details-container">
           <Link to="/cars" className="car-back-link">
@@ -111,6 +124,10 @@ function CarDetails() {
   if (notFound || !car) {
     return (
       <div className="car-details-page">
+        <PageMeta
+          title="Vehicle Not Found"
+          description="This vehicle listing could not be found. Explore our available pre-owned inventory at Apex Motors."
+        />
         <Navbar />
         <main id="main-content" className="car-details-container">
           <Link to="/cars" className="car-back-link">
@@ -145,6 +162,14 @@ function CarDetails() {
       ? `₹${car.price.toLocaleString("en-IN")}`
       : "Price on request";
   const whatsappMessage = `Hi, I am interested in the ${car.year} ${carName} (${formattedPrice}). Please share more details.`;
+  const ogImage = validImages[0]
+    ? optimizeImageUrl(validImages[0].url, { width: 1200 })
+    : "";
+  const pageDescription = `${carTitle} (${statusMeta.label}) — ${formattedPrice}, ${
+    typeof car.kmsDriven === "number"
+      ? `${car.kmsDriven.toLocaleString("en-IN")} km`
+      : "mileage on request"
+  }, ${car.fuelType || ""}, ${car.transmission || ""} in ${car.location || "our showroom"}.`;
 
   const specs = [
     { label: "Manufacturing Year", value: car.year ?? "—" },
@@ -163,6 +188,12 @@ function CarDetails() {
 
   return (
     <div className="car-details-page">
+      <PageMeta
+        title={carTitle}
+        description={pageDescription}
+        image={ogImage}
+        type="article"
+      />
       <Navbar />
 
       <main id="main-content">
@@ -203,7 +234,7 @@ function CarDetails() {
             {activeImage ? (
               <>
                 <img
-                  src={activeImage.url}
+                  src={optimizeImageUrl(activeImage.url, { width: 1200 })}
                   alt={`${carTitle} - photo ${activeImageIndex + 1} of ${validImages.length}`}
                   loading="lazy"
                 />
@@ -215,7 +246,9 @@ function CarDetails() {
               </>
             ) : (
               <div className="car-details-image-placeholder">
-                <span className="placeholder-icon">◇</span>
+                <span className="placeholder-icon" aria-hidden="true">
+                  ◇
+                </span>
                 <span>IMAGE COMING SOON</span>
               </div>
             )}
@@ -236,7 +269,7 @@ function CarDetails() {
                   onClick={() => setSelectedImage({ carId: id, index })}
                 >
                   <img
-                    src={image.url}
+                    src={optimizeImageUrl(image.url, { width: 320 })}
                     alt={`${carTitle} thumbnail ${index + 1}`}
                     loading="lazy"
                   />
