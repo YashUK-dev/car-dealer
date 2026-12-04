@@ -43,3 +43,23 @@ export const deleteCar = async (id) => {
 
   return response.data;
 };
+
+// Upload one or more car images to Cloudinary and save to MongoDB (admin only)
+export const uploadCarImages = async (id, formData, onUploadProgress) => {
+  const response = await api.post(`/cars/${id}/images`, formData, {
+    onUploadProgress: (event) => {
+      if (!onUploadProgress || !event.total) return;
+      const percent = Math.round((event.loaded * 100) / event.total);
+      onUploadProgress(percent);
+    },
+  });
+
+  return response.data;
+};
+
+// Delete an individual car image from Cloudinary and MongoDB (admin only)
+export const deleteCarImage = async (id, imageId) => {
+  const response = await api.delete(`/cars/${id}/images/${imageId}`);
+
+  return response.data;
+};

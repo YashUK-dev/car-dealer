@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
 
 import CarForm from "../components/admin/CarForm";
+import CarImageManager from "../components/admin/CarImageManager";
 import { createCar, getCarById, updateCar } from "../services/carService";
 import "./AdminCarFormPage.css";
 
@@ -148,15 +149,35 @@ function AdminCarFormPage() {
           </Link>
         </div>
       ) : (
-        <CarForm
-          key={car?._id || "new"}
-          initialCar={car}
-          onSubmit={handleSubmit}
-          submitLabel={isEditMode ? "Save Changes" : "Create Vehicle"}
-          submitting={submitting}
-          serverError={serverError}
-          serverErrors={serverErrors}
-        />
+        <>
+          <CarForm
+            key={car?._id || "new"}
+            initialCar={car}
+            onSubmit={handleSubmit}
+            submitLabel={isEditMode ? "Save Changes" : "Create Vehicle"}
+            submitting={submitting}
+            serverError={serverError}
+            serverErrors={serverErrors}
+          />
+
+          {isEditMode && car ? (
+            <CarImageManager
+              carId={car._id}
+              images={car.images || []}
+              onImagesChange={(updatedCar) =>
+                setCarState({
+                  carId: id,
+                  car: updatedCar,
+                  loadError: "",
+                })
+              }
+            />
+          ) : (
+            <p className="admin-create-photo-hint">
+              Save the vehicle details first to upload and manage photos.
+            </p>
+          )}
+        </>
       )}
     </section>
   );
