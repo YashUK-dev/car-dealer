@@ -1,0 +1,191 @@
+@keyframes skeletonShimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.skeleton-block {
+  background: linear-gradient(
+    90deg,
+    var(--color-surface-light) 25%,
+    #e5e4dd 50%,
+    var(--color-surface-light) 75%
+  );
+  background-size: 200% 100%;
+  animation: skeletonShimmer 1.5s infinite linear;
+}
+
+.skeleton-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+}
+
+.skeleton-card-media {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+}
+
+.skeleton-card-body {
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.skeleton-line {
+  height: 12px;
+}
+
+.skeleton-line.short {
+  width: 28%;
+}
+
+.skeleton-line.medium {
+  width: 56%;
+}
+
+.skeleton-line.title {
+  width: 72%;
+  height: 24px;
+}
+
+.skeleton-line.hero {
+  width: 65%;
+  height: 40px;
+}
+
+.skeleton-line.full {
+  width: 100%;
+  height: 14px;
+}
+
+.skeleton-card-specs {
+  display: flex;
+  gap: 10px;
+  margin-top: 8px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.skeleton-chip {
+  height: 12px;
+  width: 62px;
+}
+
+.skeleton-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 10px;
+}
+
+.skeleton-price {
+  height: 22px;
+  width: 110px;
+}
+
+.skeleton-arrow {
+  width: 34px;
+  height: 34px;
+}
+
+/* Car Details skeleton */
+.skeleton-back-link {
+  width: 140px;
+  height: 14px;
+  margin-bottom: 28px;
+}
+
+.skeleton-details-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  margin-bottom: 35px;
+}
+
+.skeleton-details-title-group {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.skeleton-details-price {
+  width: 160px;
+  height: 42px;
+}
+
+.skeleton-details-media {
+  width: 100%;
+  height: 520px;
+}
+
+.skeleton-details-body {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 32px;
+  margin-top: 56px;
+}
+
+.skeleton-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 32px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+}
+
+.skeleton-specs-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.skeleton-spec-cell {
+  height: 64px;
+}
+
+@media (max-width: 900px) {
+  .skeleton-details-media {
+    height: 380px;
+  }
+
+  .skeleton-details-body {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}
+
+@media (max-width: 600px) {
+  .skeleton-details-heading {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .skeleton-details-media {
+    height: 240px;
+  }
+
+  .skeleton-panel {
+    padding: 22px;
+  }
+
+  .skeleton-specs-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton-block {
+    animation: none;
+    background: var(--color-surface-light);
+  }
+}

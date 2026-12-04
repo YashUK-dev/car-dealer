@@ -109,12 +109,12 @@
 
 @media (max-width: 900px) {
   .about-section {
-    padding: 90px 7%;
+    padding: 90px 6%;
   }
 
   .about-container {
     grid-template-columns: 1fr;
-    gap: 55px;
+    gap: 50px;
   }
 
   .about-content {
@@ -124,25 +124,30 @@
   .about-visual {
     max-width: 600px;
   }
+
+  .about-image-caption {
+    right: 16px;
+    bottom: 20px;
+  }
 }
 
 @media (max-width: 600px) {
   .about-section {
-    padding: 70px 6%;
+    padding: 65px 6%;
   }
 
   .about-title {
-    font-size: 38px;
+    font-size: clamp(30px, 8.5vw, 38px);
   }
 
   .about-description {
-    font-size: 13px;
+    font-size: 14px;
   }
 
   .about-image-caption {
-    right: -8px;
-    bottom: 20px;
-    padding: 14px 16px;
+    right: 12px;
+    bottom: 14px;
+    padding: 12px 14px;
     font-size: 9px;
   }
 }

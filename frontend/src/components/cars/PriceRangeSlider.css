@@ -2,7 +2,13 @@
 .price-range-slider {
   width: 100%;
   max-width: 420px;
-  padding: 15px 0;
+  padding: 10px 0;
+}
+
+@media (max-width: 768px) {
+  .price-range-slider {
+    max-width: none;
+  }
 }
 
 .price-range-values {

@@ -161,7 +161,7 @@
 
 @media (max-width: 480px) {
   .contact-section {
-    padding: 65px 5%;
+    padding: 60px 6%;
   }
 
   .contact-content {
@@ -169,7 +169,7 @@
   }
 
   .contact-title {
-    font-size: 38px;
+    font-size: clamp(30px, 8.5vw, 38px);
   }
 }
 

@@ -2,14 +2,23 @@ import { Link } from "react-router-dom";
 
 import "./Footer.css";
 
+const CURRENT_YEAR = new Date().getFullYear();
+
 function Footer() {
+  const handleBackToTop = (e) => {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
   return (
     <footer className="footer">
       <div className="footer-container">
         <div className="footer-main">
           <div className="footer-brand">
             <Link to="/" className="footer-logo">
-              <span className="footer-brand-icon">A</span>
+              <span className="footer-brand-icon" aria-hidden="true">
+                A
+              </span>
               YOUR DEALERSHIP
             </Link>
 
@@ -23,8 +32,8 @@ function Footer() {
             <h3>Quick Links</h3>
             <Link to="/">Home</Link>
             <Link to="/cars">Browse Cars</Link>
-            <a href="/#about">About Us</a>
-            <a href="/#contact">Contact</a>
+            <Link to="/#about">About Us</Link>
+            <Link to="/#contact">Contact</Link>
           </div>
 
           <div className="footer-links">
@@ -35,11 +44,11 @@ function Footer() {
         </div>
 
         <div className="footer-bottom">
-          <p>
-            © {new Date().getFullYear()} Your Dealership. All rights reserved.
-          </p>
+          <p>© {CURRENT_YEAR} Your Dealership. All rights reserved.</p>
 
-          <a href="#top">Back to top ↑</a>
+          <a href="#top" onClick={handleBackToTop}>
+            Back to top ↑
+          </a>
         </div>
       </div>
     </footer>

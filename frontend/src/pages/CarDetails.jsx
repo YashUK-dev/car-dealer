@@ -3,6 +3,8 @@ import { Link, useParams } from "react-router-dom";
 
 import Navbar from "../components/layout/Navbar";
 import Footer from "../components/layout/Footer";
+import { CarDetailsSkeleton } from "../components/common/Skeleton";
+import PublicFeedbackState from "../components/common/PublicFeedbackState";
 
 import { getCarById } from "../services/carService";
 import { formatOwnership, getCarStatusMeta } from "../utils/carFormatters";
@@ -12,57 +14,70 @@ import "./CarDetails.css";
 function CarDetails() {
   const { id } = useParams();
 
-  const [car, setCar] = useState(null);
-  const [loading, setLoading] = useState(true);
-  const [notFound, setNotFound] = useState(false);
-  const [error, setError] = useState("");
+  const [fetchState, setFetchState] = useState({
+    carId: null,
+    car: null,
+    notFound: false,
+    error: "",
+  });
+  const [retryKey, setRetryKey] = useState(0);
   const [selectedImage, setSelectedImage] = useState({ carId: id, index: 0 });
   const activeImageIndex = selectedImage.carId === id ? selectedImage.index : 0;
 
+  const loading = fetchState.carId !== id;
+  const car = fetchState.carId === id ? fetchState.car : null;
+  const notFound = fetchState.carId === id ? fetchState.notFound : false;
+  const error = fetchState.carId === id ? fetchState.error : "";
+
   useEffect(() => {
-    const fetchCar = async () => {
-      try {
-        setLoading(true);
-        setNotFound(false);
-        setError("");
+    let active = true;
 
-        const response = await getCarById(id);
-
+    getCarById(id)
+      .then((response) => {
+        if (!active) return;
         if (!response?.data) {
-          setNotFound(true);
-          setCar(null);
+          setFetchState({ carId: id, car: null, notFound: true, error: "" });
           return;
         }
-
-        setCar(response.data);
-      } catch (err) {
+        setFetchState({
+          carId: id,
+          car: response.data,
+          notFound: false,
+          error: "",
+        });
+      })
+      .catch((err) => {
+        if (!active) return;
         const status = err?.response?.status;
         if (status === 400 || status === 404) {
-          setNotFound(true);
+          setFetchState({ carId: id, car: null, notFound: true, error: "" });
         } else {
           console.error("Error fetching car:", err);
-          setError("Unable to load car details. Please try again.");
+          setFetchState({
+            carId: id,
+            car: null,
+            notFound: false,
+            error: "Unable to load car details. Please check your connection and try again.",
+          });
         }
-        setCar(null);
-      } finally {
-        setLoading(false);
-      }
-    };
+      });
 
-    fetchCar();
-  }, [id]);
+    return () => {
+      active = false;
+    };
+  }, [id, retryKey]);
+
+  const handleRetry = () => {
+    setFetchState({ carId: null, car: null, notFound: false, error: "" });
+    setRetryKey((prev) => prev + 1);
+  };
 
   if (loading) {
     return (
       <div className="car-details-page">
         <Navbar />
-        <main className="car-details-container">
-          <Link to="/cars" className="car-back-link">
-            ← Back to inventory
-          </Link>
-          <div className="car-details-state">
-            <p className="car-details-message">Loading vehicle details...</p>
-          </div>
+        <main id="main-content" className="car-details-container">
+          <CarDetailsSkeleton />
         </main>
         <Footer />
       </div>
@@ -73,18 +88,20 @@ function CarDetails() {
     return (
       <div className="car-details-page">
         <Navbar />
-        <main className="car-details-container">
+        <main id="main-content" className="car-details-container">
           <Link to="/cars" className="car-back-link">
             ← Back to inventory
           </Link>
-          <section className="car-not-found" aria-live="polite">
-            <span className="car-details-eyebrow">CONNECTION ERROR</span>
-            <h1>Something went wrong.</h1>
-            <p>{error}</p>
-            <Link to="/cars" className="car-not-found-cta">
-              Back to inventory
-            </Link>
-          </section>
+          <PublicFeedbackState
+            variant="error"
+            eyebrow="CONNECTION ERROR"
+            title="Something went wrong."
+            message={error}
+            actionLabel="Try Again"
+            onAction={handleRetry}
+            linkLabel="Back to inventory"
+            linkTo="/cars"
+          />
         </main>
         <Footer />
       </div>
@@ -95,21 +112,17 @@ function CarDetails() {
     return (
       <div className="car-details-page">
         <Navbar />
-        <main className="car-details-container">
+        <main id="main-content" className="car-details-container">
           <Link to="/cars" className="car-back-link">
             ← Back to inventory
           </Link>
-          <section className="car-not-found" aria-live="polite">
-            <span className="car-details-eyebrow">VEHICLE NOT FOUND</span>
-            <h1>We could not find this vehicle.</h1>
-            <p>
-              This listing may have been sold, removed, or the link you followed
-              may be invalid.
-            </p>
-            <Link to="/cars" className="car-not-found-cta">
-              Browse Available Inventory ↗
-            </Link>
-          </section>
+          <PublicFeedbackState
+            eyebrow="VEHICLE NOT FOUND"
+            title="We could not find this vehicle."
+            message="This listing may have been sold, removed, or the link you followed may be invalid."
+            linkLabel="Browse Available Inventory ↗"
+            linkTo="/cars"
+          />
         </main>
         <Footer />
       </div>
@@ -152,7 +165,7 @@ function CarDetails() {
     <div className="car-details-page">
       <Navbar />
 
-      <main>
+      <main id="main-content">
         <section className="car-details-container">
           <Link to="/cars" className="car-back-link">
             ← Back to inventory

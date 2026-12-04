@@ -1,6 +1,6 @@
 import { motion } from "motion/react";
 
-import "./ContactSection.css";
+import "./Contactsection.css";
 
 function ContactSection() {
   return (

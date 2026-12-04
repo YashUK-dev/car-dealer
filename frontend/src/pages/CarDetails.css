@@ -192,10 +192,21 @@
   letter-spacing: 2px;
 }
 
+@media (max-width: 900px) {
+  .car-details-image {
+    height: 380px;
+  }
+}
+
 @media (max-width: 600px) {
+  .car-details-container {
+    padding: 28px 0 55px;
+  }
+
   .car-details-heading {
     align-items: flex-start;
     flex-direction: column;
+    gap: 18px;
   }
 
   .car-details-price {
@@ -203,7 +214,7 @@
   }
 
   .car-details-image {
-    height: 280px;
+    height: 240px;
   }
 }
 
@@ -391,6 +402,17 @@
     align-items: flex-start;
     flex-direction: column;
     padding: 30px 22px;
+  }
+}
+
+@media (max-width: 480px) {
+  .car-contact-actions {
+    width: 100%;
+  }
+
+  .car-whatsapp-button,
+  .car-call-button {
+    width: 100%;
   }
 }
 

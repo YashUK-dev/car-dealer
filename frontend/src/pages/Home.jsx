@@ -1,4 +1,5 @@
-import { Link } from "react-router-dom";
+import { useEffect } from "react";
+import { Link, useLocation } from "react-router-dom";
 import { motion } from "motion/react";
 
 import Navbar from "../components/layout/Navbar";
@@ -12,11 +13,21 @@ import Footer from "../components/layout/Footer";
 import "./Home.css";
 
 function Home() {
+  const { hash } = useLocation();
+
+  useEffect(() => {
+    if (!hash) return;
+    const target = document.getElementById(hash.slice(1));
+    if (target) {
+      target.scrollIntoView({ behavior: "smooth" });
+    }
+  }, [hash]);
+
   return (
     <div className="home-page">
       <Navbar />
 
-      <main>
+      <main id="main-content">
         <section className="hero-section">
           {/* Left side: Hero content */}
           <motion.div

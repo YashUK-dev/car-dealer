@@ -1,0 +1,83 @@
+.public-state-box {
+  padding: 48px 28px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  text-align: center;
+}
+
+.public-state-box.is-error {
+  border-color: #e6c3c3;
+  background: #fdf6f6;
+}
+
+.public-state-eyebrow {
+  display: inline-block;
+  margin-bottom: 10px;
+  color: var(--color-text-muted);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.public-state-box.is-error .public-state-eyebrow {
+  color: #8c2626;
+}
+
+.public-state-title {
+  margin-bottom: 10px;
+  font-size: 24px;
+  color: var(--color-text);
+}
+
+.public-state-message {
+  max-width: 480px;
+  margin: 0 auto;
+  color: var(--color-text-muted);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.public-state-box.is-error .public-state-message {
+  color: #702020;
+}
+
+.public-state-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.public-state-button,
+.public-state-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  padding: 0 20px;
+  font-size: 13px;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.public-state-button {
+  background: var(--color-primary);
+  border: 1px solid var(--color-primary);
+  color: #ffffff;
+}
+
+.public-state-button:hover {
+  background: var(--color-primary-hover);
+}
+
+.public-state-link {
+  background: transparent;
+  border: 1px solid var(--color-border);
+  color: var(--color-text);
+}
+
+.public-state-link:hover {
+  border-color: var(--color-primary);
+  background: var(--color-surface-light);
+}

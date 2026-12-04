@@ -113,12 +113,12 @@
 
 @media (max-width: 480px) {
   .footer {
-    padding: 45px 5% 22px;
+    padding: 45px 6% 22px;
   }
 
   .footer-main {
     grid-template-columns: 1fr 1fr;
-    gap: 30px 20px;
+    gap: 28px 18px;
   }
 
   .footer-bottom {

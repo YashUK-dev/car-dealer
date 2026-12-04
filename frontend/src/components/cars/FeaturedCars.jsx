@@ -4,6 +4,8 @@ import { motion } from "motion/react";
 
 import { getCars } from "../../services/carService";
 import CarCard from "./CarCard";
+import { CarCardSkeletonGrid } from "../common/Skeleton";
+import PublicFeedbackState from "../common/PublicFeedbackState";
 
 import "./FeaturedCars.css";
 
@@ -35,27 +37,39 @@ function FeaturedCars() {
   const [featuredCars, setFeaturedCars] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [retryKey, setRetryKey] = useState(0);
 
   useEffect(() => {
-    const fetchFeaturedCars = async () => {
-      try {
-        const response = await getCars();
+    let active = true;
 
-        const filteredCars = response.data.filter(
+    getCars({ limit: 50 })
+      .then((response) => {
+        if (!active) return;
+        const filteredCars = (response?.data || []).filter(
           (car) => car.isFeatured && car.status === "AVAILABLE",
         );
-
         setFeaturedCars(filteredCars);
-      } catch (error) {
-        console.error("Error fetching featured cars:", error);
-        setError("Unable to load featured cars. Please try again later.");
-      } finally {
-        setLoading(false);
-      }
-    };
+        setError("");
+      })
+      .catch((err) => {
+        if (!active) return;
+        console.error("Error fetching featured cars:", err);
+        setError("Unable to load featured vehicles right now.");
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
 
-    fetchFeaturedCars();
-  }, []);
+    return () => {
+      active = false;
+    };
+  }, [retryKey]);
+
+  const handleRetry = () => {
+    setLoading(true);
+    setError("");
+    setRetryKey((prev) => prev + 1);
+  };
 
   return (
     <section className="featured-section">
@@ -78,18 +92,31 @@ function FeaturedCars() {
           </div>
 
           <Link to="/cars" className="featured-view-all">
-            View All Cars <span>↗</span>
+            View All Cars <span aria-hidden="true">↗</span>
           </Link>
         </motion.div>
 
         {loading ? (
-          <p className="featured-message">Loading featured cars...</p>
+          <CarCardSkeletonGrid count={3} className="featured-grid" />
         ) : error ? (
-          <p className="featured-message">{error}</p>
+          <PublicFeedbackState
+            variant="error"
+            eyebrow="UNABLE TO LOAD"
+            title="Could not fetch featured cars"
+            message={error}
+            actionLabel="Try Again"
+            onAction={handleRetry}
+            linkLabel="Browse All Cars ↗"
+            linkTo="/cars"
+          />
         ) : featuredCars.length === 0 ? (
-          <p className="featured-message">
-            No featured cars are currently available.
-          </p>
+          <PublicFeedbackState
+            eyebrow="SHOWCASE"
+            title="No featured cars right now"
+            message="Explore our full dealership inventory to view all available vehicles."
+            linkLabel="Explore All Inventory ↗"
+            linkTo="/cars"
+          />
         ) : (
           <motion.div
             className="featured-grid"
